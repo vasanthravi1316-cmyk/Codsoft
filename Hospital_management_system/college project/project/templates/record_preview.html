@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Medical Record Preview</title>
+
+<style>
+body{
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* CARD */
+.card{
+    width:500px;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    color:#333;
+    margin-bottom:20px;
+}
+
+/* DETAILS */
+.row{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px solid #eee;
+}
+
+.label{
+    font-weight:bold;
+    color:#555;
+}
+
+.value{
+    color:#222;
+}
+
+/* BUTTONS */
+.actions{
+    margin-top:20px;
+    display:flex;
+    justify-content:space-between;
+}
+
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* SAVE BUTTON */
+.save-btn{
+    background:#4CAF50;
+    color:white;
+}
+
+.save-btn:hover{
+    background:#43a047;
+}
+
+/* BACK BUTTON */
+.back-btn{
+    background:#f44336;
+    color:white;
+}
+
+.back-btn:hover{
+    background:#e53935;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="header">📋 Medical Record Preview</div>
+
+    <div class="row">
+        <div class="label">Patient</div>
+        <div class="value">{{record.patient_name}}</div>
+    </div>
+
+    <div class="row">
+        <div class="label">Doctor</div>
+        <div class="value">{{record.doctor}}</div>
+    </div>
+
+    <div class="row">
+        <div class="label">Diagnosis</div>
+        <div class="value">{{record.diagnosis}}</div>
+    </div>
+
+    <div class="row">
+        <div class="label">Medicines</div>
+        <div class="value">{{record.medicines}}</div>
+    </div>
+
+    <div class="row">
+        <div class="label">Ward</div>
+        <div class="value">{{record.ward}}</div>
+    </div>
+
+    <div class="row">
+        <div class="label">Date</div>
+        <div class="value">{{record.date}}</div>
+    </div>
+
+    <!-- FORM -->
+    <form action="/save_record" method="POST">
+
+        <input type="hidden" name="patient_id" value="{{record.patient_id}}">
+        <input type="hidden" name="patient_name" value="{{record.patient_name}}">
+        <input type="hidden" name="doctor" value="{{record.doctor}}">
+        <input type="hidden" name="diagnosis" value="{{record.diagnosis}}">
+        <input type="hidden" name="medicines" value="{{record.medicines}}">
+        <input type="hidden" name="ward" value="{{record.ward}}">
+        <input type="hidden" name="date" value="{{record.date}}">
+
+        <div class="actions">
+            <button type="button" class="back-btn"
+                onclick="window.history.back()">
+                ⬅ Back
+            </button>
+
+            <button type="submit" class="save-btn">
+                💾 Save Record
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

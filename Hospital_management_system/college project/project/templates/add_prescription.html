@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MD Hospital Prescription</title>
+
+<style>
+body{
+    font-family:'Segoe UI', Arial;
+    margin:0;
+    background:linear-gradient(120deg,#e3f2fd,#ffffff);
+}
+
+/* CONTAINER */
+.container{
+    max-width:800px;
+    margin:30px auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.12);
+    animation:fadeIn 0.6s ease-in-out;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    padding-bottom:15px;
+    border-bottom:4px solid #0a66c2;
+}
+
+.header h1{
+    margin:0;
+    color:#0a66c2;
+    letter-spacing:2px;
+}
+
+.header p{
+    margin:5px;
+    color:#555;
+}
+
+/* INFO BOX */
+.info-box{
+    display:flex;
+    justify-content:space-between;
+    background:#f1f7ff;
+    padding:15px;
+    border-radius:12px;
+    margin-top:20px;
+    font-size:15px;
+}
+
+/* SECTION TITLE */
+.section-title{
+    margin-top:25px;
+    font-weight:bold;
+    color:#0a66c2;
+    border-left:5px solid #0a66c2;
+    padding-left:10px;
+}
+
+/* INPUTS */
+input{
+    width:100%;
+    padding:10px;
+    margin-top:8px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:14px;
+    transition:0.3s;
+    box-sizing:border-box;
+}
+
+input:focus{
+    border-color:#0a66c2;
+    outline:none;
+    box-shadow:0 0 5px rgba(10,102,194,0.2);
+}
+
+/* MEDICINE TABLE */
+.med-table{
+    width:100%;
+    margin-top:10px;
+    border-collapse:collapse;
+}
+
+.med-table th{
+    background:#0a66c2;
+    color:white;
+    padding:10px;
+}
+
+.med-table td{
+    padding:8px;
+}
+
+/* BUTTONS */
+.btn{
+    margin-top:20px;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.save-btn{
+    width:100%;
+    background:linear-gradient(to right,#0a66c2,#004a99);
+    color:white;
+}
+
+.save-btn:hover{
+    transform:scale(1.02);
+}
+
+.back-btn{
+    background:#6c757d;
+    color:white;
+    width:100%;
+}
+
+.back-btn:hover{
+    background:#5a6268;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🏥 MD HOSPITAL</h1>
+        <p>Multi-Speciality Clinic</p>
+    </div>
+
+    <!-- PATIENT INFO -->
+    <div class="info-box">
+
+        <div>
+    <b>Patient:</b>
+    {{ appointment.patient if appointment else a.name }} <br>
+
+    <b>Age:</b>
+    {{ appointment.age if appointment else a.age }} <br>
+
+    <b>Gender:</b>
+    {{ appointment.gender if appointment else a.gender }} <br>
+
+    <b>Doctor:</b>
+    {{ appointment.doctor if appointment else a.doctor }}
+</div>
+    </div>
+
+    <!-- FORM -->
+    <form method="POST">
+
+        <!-- DIAGNOSIS -->
+        <div class="section-title">
+            Diagnosis
+        </div>
+
+        <input
+            type="text"
+            name="diagnosis"
+            placeholder="Enter diagnosis"
+            required
+        >
+
+        <!-- MEDICINES -->
+        <div class="section-title">
+            Medicines
+        </div>
+
+        <table class="med-table">
+
+            <tr>
+                <th>Medicine</th>
+                <th>Frequency</th>
+            </tr>
+
+            <tr>
+                <td>
+                    <input
+                        type="text"
+                        name="med1"
+                        onfocus="attachMedicineList(this)"
+                    >
+                </td>
+
+                <td>
+                    <input
+                        type="text"
+                        name="freq1"
+                        placeholder="1-0-1"
+                    >
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <input
+                        type="text"
+                        name="med2"
+                        onfocus="attachMedicineList(this)"
+                    >
+                </td>
+
+                <td>
+                    <input
+                        type="text"
+                        name="freq2"
+                        placeholder="1-0-0"
+                    >
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <input
+                        type="text"
+                        name="med3"
+                        onfocus="attachMedicineList(this)"
+                    >
+                </td>
+
+                <td>
+                    <input
+                        type="text"
+                        name="freq3"
+                        placeholder="0-1-1"
+                    >
+                </td>
+            </tr>
+
+        </table>
+
+        <!-- SAVE BUTTON -->
+        <button type="submit" class="btn save-btn">
+            💾 Save Prescription
+        </button>
+
+    </form>
+
+    <!-- BACK BUTTON -->
+    <button
+        class="btn back-btn"
+        onclick="window.location.href='/appointments'"
+    >
+        ⬅ Back
+    </button>
+
+</div>
+
+<!-- MEDICINE DATALIST -->
+<datalist id="med-options"></datalist>
+
+<script>
+const allMedicines = {{ meds | tojson | safe }};
+const specialization = "{{ spec }}";
+
+function attachMedicineList(input){
+
+    let data = allMedicines[specialization];
+    let datalist = document.getElementById("med-options");
+
+    datalist.innerHTML = "";
+
+    if(data){
+
+        ["Tablets","Syrups","Injections"].forEach(type => {
+
+            if(data[type]){
+
+                data[type].forEach(item => {
+
+                    let option =
+                        document.createElement("option");
+
+                    option.value =
+                        item.name + " (" + type + ")";
+
+                    datalist.appendChild(option);
+                });
+            }
+        });
+    }
+
+    input.setAttribute(
+        "list",
+        "med-options"
+    );
+}
+</script>
+
+</body>
+</html>

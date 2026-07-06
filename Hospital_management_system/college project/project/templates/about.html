@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>About Us | NLV hospital</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Segoe UI;
+        }
+
+        body {
+            background: #2a6cce;
+        }
+
+        .header {
+            background: #0a66c2;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 34px;
+            font-weight: bold;
+        }
+
+        .hero {
+            height: 350px;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url("https://images.unsplash.com/photo-1587351021759-3e566b6af7cc");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 20px;
+        }
+
+        .container {
+            width: 85%;
+            margin: auto;
+            margin-top: 50px;
+        }
+
+        .about {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about img {
+            width: 420px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .about-text {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .cards {
+            display: flex;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #0a66c2;
+            margin-bottom: 10px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 60px;
+            background: #0a66c2;
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat h2 {
+            font-size: 40px;
+        }
+
+        .button {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .button button {
+            padding: 14px 30px;
+            font-size: 18px;
+            background: #0a66c2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .button button:hover {
+            background: #084a91;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            background: #0a66c2;
+            color: white;
+            padding: 20px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="header">
+        NLV Hospital
+    </div>
+
+    <div class="hero">
+        <h1>About Our Hospital</h1>
+        <p>Providing Quality Healthcare with Compassion</p>
+    </div>
+
+    <div class="container">
+
+        <div class="about">
+
+            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118">
+
+            <div class="about-text">
+
+                <h2>Welcome to NLV Hospital</h2>
+
+                <p>
+                    MD Hospital is one of the most trusted healthcare institutions dedicated to providing excellent
+                    medical services. Our hospital combines experienced doctors, modern technology, and compassionate
+                    care to ensure the best treatment for every patient.
+                </p>
+
+                <p>
+                    We focus on improving lives by delivering safe, reliable, and affordable healthcare services for the
+                    community.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Our Mission</h3>
+                <p>
+                    To provide high-quality healthcare services while ensuring patient safety, comfort, and
+                    satisfaction.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Our Vision</h3>
+                <p>
+                    To become a leading healthcare provider known for innovation, excellence, and compassionate care.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Our Values</h3>
+                <p>
+                    Integrity, compassion, teamwork, and commitment to improving patient health.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <h2>20+</h2>
+                <p>Doctors</p>
+            </div>
+
+            <div class="stat">
+                <h2>500+</h2>
+                <p>Patients Treated</p>
+            </div>
+
+            <div class="stat">
+                <h2>10+</h2>
+                <p>Departments</p>
+            </div>
+
+            <div class="stat">
+                <h2>24/7</h2>
+                <p>Emergency Care</p>
+            </div>
+
+        </div>
+
+        <div class="button">
+
+            <button onclick="window.location.href='/dashboard'">
+                Hospital Dashboard
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        © 2026 NLV Hospital | Caring for Life
+    </div>
+
+</body>
+
+</html>

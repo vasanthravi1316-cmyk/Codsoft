@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Patients</title>
+
+<style>
+body{
+font-family:'Segoe UI',sans-serif;
+margin:0;
+background: linear-gradient(45deg,#4461e3,#943eeb,#e73b58);
+color:white;
+}
+
+/* HEADER */
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(12px);
+font-size:26px;
+font-weight:bold;
+}
+
+.back-btn{
+background:rgba(255,255,255,0.2);
+color:white;
+padding:8px 14px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.header-right{
+display:flex;
+gap:10px;
+}
+
+.ward-btn{
+background:#4caf50;
+color:white;
+padding:8px 14px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.container{
+padding:30px;
+}
+
+.section-title{
+margin-top:30px;
+font-size:22px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.add-main-btn{
+background:#00e5ff;
+color:black;
+padding:8px 15px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* TABLE */
+table{
+width:100%;
+margin-top:10px;
+border-collapse:collapse;
+background:rgba(255,255,255,0.9);
+color:black;
+border-radius:12px;
+overflow:hidden;
+}
+
+th,td{
+padding:12px;
+text-align:center;
+}
+
+th{
+background:#5c6bc0;
+color:white;
+}
+
+/* BUTTONS */
+button{
+padding:6px 12px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+margin:2px;
+}
+
+.admit-btn{background:#ff9800;color:white;}
+.delete-btn{background:#f44336;color:white;}
+.discharge-btn{background:#9c27b0;color:white;}
+.prescription-btn{background:#007bff;color:white;}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* MODAL */
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:white;
+color:black;
+padding:30px;
+border-radius:15px;
+width:400px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.close{
+float:right;
+cursor:pointer;
+font-size:20px;
+}
+</style>
+
+<script>
+
+    function toggleWard(select, id){
+
+    let wardDropdown = document.getElementById("wardSelect" + id);
+    let icuHidden = document.getElementById("icuWard" + id);
+
+    if(select.value === "icu"){
+        // ICU selected → hide ward dropdown
+        wardDropdown.style.display = "none";
+        icuHidden.disabled = false;
+    }
+    else{
+        // Ward selected → show ward dropdown
+        wardDropdown.style.display = "inline-block";
+        icuHidden.disabled = true;
+    }
+}
+function openForm(type){
+    document.getElementById("popup").style.display="flex";
+    document.getElementById("typeField").value = type;
+    loadExtra();   // ✅ IMPORTANT
+}
+
+function closeForm(){
+    document.getElementById("popup").style.display="none";
+}
+
+function confirmDelete(id){
+    if(confirm("Delete patient?")){
+        window.location.href="/delete_patient/"+id;
+    }
+}
+
+function confirmDischarge(id){
+    if(confirm("Are you sure to discharge this patient?")){
+        window.location.href="/process_discharge/"+id;
+    }
+}
+
+function loadExtra(){
+    let type = document.getElementById("typeField").value;
+    let extra = document.getElementById("extraFields");
+
+    extra.innerHTML = "";
+
+    if(type === "ward"){
+        extra.innerHTML = `
+        <select name="ward">
+            <option>General Ward</option>
+            <option>Emergency Ward</option>
+            <option>Special Ward</option>
+        </select>
+        `;
+    }
+
+    if(type === "icu"){
+        extra.innerHTML = `
+        <input name="ward" value="ICU" hidden>
+        `;
+    }
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="header">
+<button class="back-btn" onclick="location.href='/dashboard'">⬅ Dashboard</button>
+<div>🧑 Patients Record</div>
+<div class="header-right">
+<button class="ward-btn" onclick="location.href='/ward'">🏥 Ward</button>
+</div>
+</div>
+
+<div class="container">
+
+<!-- REGULAR -->
+<div class="section-title">
+🟢 Regular Patients
+<button class="add-main-btn" onclick="openForm('regular')">+ Add</button>
+</div>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Doctor</th>
+<th>Action</th>
+</tr>
+
+{% for p in patients if p.type == 'regular' %}
+<tr>
+<td>{{p.id}}</td>
+<td>{{p.name}}</td>
+<td>{{p.doctor}}</td>
+<td>
+
+<a href="/add_prescription_patient/{{p.id}}">
+<button class="prescription-btn">💊Add prescription</button>
+</a>
+
+<form action="/move_patient/{{p.id}}" method="POST" style="display:inline;">
+
+<select name="type" onchange="toggleWard(this, '{{p.id}}')">
+    <option value="ward">Ward</option>
+    <option value="icu">ICU</option>
+</select>
+
+<!-- Ward dropdown -->
+<select name="ward" id="wardSelect{{p.id}}">
+    <option value="General Ward">General Ward</option>
+    <option value="Emergency Ward">Emergency Ward</option>
+    <option value="Special Ward">Special Ward</option>
+</select>
+
+<!-- Hidden ICU value -->
+<input type="hidden" name="ward" id="icuWard{{p.id}}" value="ICU">
+
+<button class="admit-btn">Admit</button>
+
+</form>
+
+<a href="/auto_record/{{p.id}}">
+<button>Record</button>
+</a>
+
+<button class="delete-btn" onclick="confirmDelete({{p.id}})">Delete</button>
+
+</td>
+</tr>
+{% endfor %}
+</table>
+
+<!-- WARD -->
+<div class="section-title">
+🟡 Ward Patients
+<button class="add-main-btn" onclick="openForm('ward')">+ Add</button>
+</div>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Doctor</th>
+<th>Ward</th>
+<th>Bed</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for p in patients if p.type == 'ward' %}
+<tr>
+<td>{{p.id}}</td>
+<td>{{p.name}}</td>
+<td>{{p.doctor}}</td>
+<td>{{p.ward}}</td>
+<td>{{p.bed_number}}</td>
+<td>{{p.status}}</td>
+
+<td>
+
+<a href="/add_prescription_patient/{{p.id}}">
+<button class="prescription-btn">💊Add prescription</button>
+</a>
+
+<a href="/auto_record/{{p.id}}">
+<button class="admit-btn">Record</button>
+</a>
+
+{% if p.status == 'Admitted' %}
+<button class="discharge-btn" onclick="confirmDischarge({{p.id}})">
+Discharge
+</button>
+{% else %}
+<button disabled>Discharged</button>
+{% endif %}
+
+<button class="delete-btn" onclick="confirmDelete({{p.id}})">
+Delete
+</button>
+
+</td>
+</tr>
+{% endfor %}
+</table>
+
+<!-- ICU -->
+<div class="section-title">
+🔴 ICU Patients
+<button class="add-main-btn" onclick="openForm('icu')">+ Add</button>
+</div>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Doctor</th>
+<th>Bed</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for p in patients if p.type == 'icu' %}
+<tr>
+<td>{{p.id}}</td>
+<td>{{p.name}}</td>
+<td>{{p.doctor}}</td>
+<td>{{p.bed_number}}</td>
+<td>{{p.status}}</td>
+
+<td>
+
+<a href="/add_prescription_patient/{{p.id}}">
+<button class="prescription-btn">💊Add prescription</button>
+</a>
+
+<a href="/auto_record/{{p.id}}">
+<button>Record</button>
+</a>
+
+{% if p.status == 'Admitted' %}
+<button class="discharge-btn" onclick="confirmDischarge({{p.id}})">
+Discharge
+</button>
+{% else %}
+<button disabled>Discharged</button>
+{% endif %}
+
+<button class="delete-btn" onclick="confirmDelete({{p.id}})">
+Delete
+</button>
+
+</td>
+</tr>
+{% endfor %}
+</table>
+
+</div>
+
+<!-- POPUP FORM -->
+<div id="popup" class="modal">
+<div class="modal-content">
+
+<span class="close" onclick="closeForm()">✖</span>
+
+<h2>Add Patient</h2>
+
+<form method="POST" action="/add_patient">
+
+<input name="name" placeholder="👤 Patient Name" required>
+<input name="age" placeholder="🎂 Age" required>
+<select name="gender" required>
+    <option value="">Select Gender</option>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+</select>
+
+<select name="doctor" required>
+{% for key, doc in doctors.items() %}
+<option value="{{doc.name}}">{{doc.name}}</option>
+{% endfor %}
+</select>
+
+<input type="hidden" name="type" id="typeField">
+
+<div id="extraFields"></div>
+
+<button type="submit" class="submit-btn">Add Patient</button>
+
+</form>
+
+</div>
+</div>
+
+</body>
+</html>
