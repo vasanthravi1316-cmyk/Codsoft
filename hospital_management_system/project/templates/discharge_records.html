@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Discharge Records</title>
+
+<style>
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    margin:0;
+    background:linear-gradient(85deg,#ed95dd,#be0a88);
+    color:white;
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(12px);
+    font-size:26px;
+    font-weight:bold;
+}
+
+.back-btn{
+    background:rgba(255,255,255,0.2);
+    color:white;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.container{
+    padding:30px;
+}
+
+/* CARD */
+.card{
+    background:rgba(138, 178, 195, 0.95);
+    color:black;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* TITLE */
+.title{
+    font-size:24px;
+    margin-bottom:15px;
+    font-weight:bold;
+    color:#2c3e50;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:12px;
+}
+
+th{
+    background:#2c7be5;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    text-align:center;
+}
+
+tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+tr:hover{
+    background:#e3f2fd;
+    transition:0.2s;
+}
+
+/* BADGE */
+.badge{
+    background:#4caf50;
+    color:white;
+    padding:5px 10px;
+    border-radius:6px;
+    font-size:12px;
+}
+
+/* EMPTY MESSAGE */
+.empty{
+    text-align:center;
+    padding:30px;
+    color:gray;
+    font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<button class="back-btn" onclick="location.href='/dashboard'">⬅ Dashboard</button>
+<div>🧾 Discharge Records</div>
+<div></div>
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<div class="title">Patient Discharge Summary</div>
+
+{% if records|length == 0 %}
+
+<div class="empty">
+🚫 No discharge records found
+</div>
+
+{% else %}
+
+<table>
+<tr>
+<th>Patient</th>
+<th>Doctor</th>
+<th>Ward</th>
+<th>Bed</th>
+<th>Date</th>
+<th>Status</th>
+<th>Summary</th>
+</tr>
+
+{% for r in records %}
+<tr>
+<td>{{r.patient_name}}</td>
+<td>{{r.doctor}}</td>
+<td>{{r.ward}}</td>
+<td>{{r.bed_number}}</td>
+<td>{{r.date}}</td>
+
+<td>
+<span class="badge">Discharged</span>
+</td>
+
+<td>{{r.summary}}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+</html>
