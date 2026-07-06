@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Prescription</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial;
+            background: linear-gradient(to right, #4278af, #21c999);
+            margin: 0;
+        }
+
+        /* TOP BAR */
+        .top-bar {
+            width: 700px;
+            margin: 20px auto 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        /* BUTTONS */
+        .top-bar button {
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            background: #ff7f50;
+        }
+
+        .print-btn {
+            background: #28a745;
+        }
+
+        .back-btn:hover {
+            background: #ff5722;
+        }
+
+        .print-btn:hover {
+            background: #218838;
+        }
+
+        /* MAIN BOX */
+        .box {
+            max-width: 700px;
+            margin: 25px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #0a66c2;
+        }
+
+        .header h1 {
+            margin: 0;
+            color: #0a66c2;
+        }
+
+        /* CONTACT */
+        .contact {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        /* DETAILS */
+        .details {
+            margin-top: 20px;
+            background: #f7faff;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        /* FLEX ALIGNMENT */
+        .info-container {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .left,
+        .right {
+            width: 48%;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        .left div,
+        .right div {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        /* BIG DIAGNOSIS */
+        .diagnosis-box {
+            margin-top: 15px;
+            padding: 15px;
+            background: #fff3cd;
+            border-left: 6px solid #ff9800;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: linear-gradient(to right, #0a66c2, #4facfe);
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        /* FOOTER */
+        .footer {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        /* DELETE BUTTON */
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        /* SIGNATURE */
+        .signature {
+            text-align: right;
+        }
+
+        /* Doctor name */
+        .doc-name {
+            font-family: 'Segoe Script', cursive;
+            font-size: 24px;
+            color: #0a66c2;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        /* Line */
+        .sign-line {
+            width: 120px;
+            height: 1px;
+            background: black;
+            margin-left: auto;
+            margin-bottom: 5px;
+        }
+
+        /* Signature text */
+        .sign-text {
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* PRINT STYLE */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .top-bar {
+                display: none;
+            }
+
+            .delete-btn {
+                display: none;
+            }
+
+            .box {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                page-break-after: always;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- TOP BUTTONS -->
+    <div class="top-bar">
+        <button class="back-btn" onclick="window.location.href='/dashboard'">
+            ⬅ Back
+        </button>
+
+        <button class="print-btn" onclick="printPrescription()">
+            🖨 Print / Save PDF
+        </button>
+    </div>
+
+    {% for p in data %}
+
+    <div class="box">
+
+        <!-- HEADER -->
+        <div class="header">
+            <h1>🏥 NLV HOSPITAL</h1>
+            <p>Multi-Speciality Clinic</p>
+
+            <div class="contact">
+                📞 +91 9876543210 <br>
+                📧 nlvhospital@gmail.com
+            </div>
+        </div>
+
+        <!-- DETAILS -->
+        <div class="details">
+            <div class="info-container">
+
+                <!-- LEFT -->
+                <div class="left">
+                    <div><b>Patient:</b> {{p.patient_name}}</div>
+                    <div><b>Age:</b> {{p.age}}</div>
+                </div>
+
+                <!-- RIGHT -->
+                <div class="right">
+                    <div><b>Doctor:</b> {{p.doctor}}</div>
+
+                    <div>
+                        <b>Date:</b>
+                        {{ p.date.split('/')[0] if '/' in p.date else p.date }}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- DIAGNOSIS -->
+        <div class="diagnosis-box">
+            Diagnosis: {{p.diagnosis}}
+        </div>
+
+        <!-- MEDICINES TABLE -->
+        <table>
+            <tr>
+                <th>💊 Medicine</th>
+                <th>⏰ Frequency</th>
+            </tr>
+
+            {% set meds = p.medicines.split(',') %}
+
+            {% for m in meds %}
+            {% set parts = m.split('|') %}
+            <tr>
+                <td>{{ parts[0] }}</td>
+                <td>{{ parts[1] if parts|length > 1 else '-' }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <!-- FOOTER -->
+        <div class="footer">
+
+            <a href="/delete_prescription/{{p.id}}" class="delete-btn">
+                Delete
+            </a>
+
+            <!-- TEXT SIGNATURE -->
+            <div class="signature">
+                <div class="doc-name">{{p.doctor}}</div>
+                <div class="sign-line"></div>
+                <div class="sign-text">Signature</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+    <!-- PRINT SCRIPT -->
+    <script>
+        function printPrescription() {
+            window.print();
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Appointment List</title>
+
+<style>
+
+body{
+font-family:Arial;
+background: linear-gradient(135deg,#4885e8, #0bcece, #520c93);
+height:100vh;
+margin:0;
+text-align:center;
+color:rgb(215, 217, 216);
+}
+
+.header{
+background:#4374b5;
+padding:20px;
+font-size:30px;
+}
+
+table{
+margin:auto;
+margin-top:40px;
+border-collapse:collapse;
+width:70%;
+background:rgb(65, 222, 60);
+color:black;
+}
+
+th{
+background:#0a66c2;
+color:rgb(238, 245, 242);
+padding:15px;
+}
+
+td{
+padding:12px;
+}
+
+tr:nth-child(even){
+background:#5dac75;
+}
+
+button{
+padding:8px 15px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+.dashboard{
+background:#cc781f;
+color:white;
+padding:12px 20px;
+margin-top:25px;
+font-size:16px;
+}
+
+.btn{
+padding:6px 10px;
+text-decoration:none;
+border-radius:5px;
+color:white;
+background:#007bff;
+margin:3px;
+display:inline-block;
+}
+
+.btn.green{
+background:green;
+color:white;
+}
+
+.btn.red{
+background:red;
+color:white;
+}
+
+select{
+padding:6px;
+border-radius:6px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+Patient Appointments
+</div>
+
+<table>
+<tr>
+<th>Patient</th>
+<th>Age</th>
+<th>Gender</th>
+<th>Doctor</th>
+<th>Date</th>
+<th>Time</th>
+<th>Action</th>
+</tr>
+
+{% for a in appointments %}
+<tr>
+
+<td>{{a.patient}}</td>
+<td>{{a.age}}</td>
+<td>{{a.gender}}</td>
+<td>{{a.doctor}}</td>
+<td>{{a.date}}</td>
+<td>{{a.time}}</td>
+
+<td>
+
+<!-- STATUS UPDATE -->
+<form action="/update_appointment_status/{{a.id}}" method="POST">
+    <select name="status" onchange="this.form.submit()">
+        <option value="Pending" {% if a.status == 'Pending' %}selected{% endif %}>Pending</option>
+        <option value="Completed" {% if a.status == 'Completed' %}selected{% endif %}>Completed</option>
+    </select>
+</form>
+
+<br>
+
+<!-- DELETE BUTTON -->
+<a href="/delete_appointment/{{a.id}}" class="btn red">
+Delete
+</a>
+
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+
+<button class="dashboard" onclick="window.location.href='/appointment'">
+Back
+</button>
+
+</body>
+</html>

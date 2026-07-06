@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Appointment Booking</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+
+      background: linear-gradient(135deg, #1e3c72, #2ecc71);
+    }
+
+    .pulse {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: rgba(193, 11, 11, 0.4);
+      border-radius: 50%;
+      bottom: -30px;
+      animation: rise 6s infinite ease-in-out;
+    }
+
+    @keyframes rise {
+      0% {
+        bottom: -200px;
+        opacity: 0;
+        transform: scale(0.5);
+      }
+
+      50% {
+        opacity: 0.8;
+        transform: scale(1);
+      }
+
+      100% {
+        bottom: 100%;
+        opacity: 0;
+        transform: scale(1.5);
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      background: rgb(120, 140, 212);
+      padding: 35px;
+      width: 420px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: white;
+    }
+
+    /* INPUTS */
+    input,
+    select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    /* FLEX ROW */
+    .flex {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* BUTTONS */
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #4facfe;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .view {
+      background: #28a745;
+    }
+
+    .dashboard {
+      background: #ff7f50;
+    }
+
+    .doctor-box {
+      background: #437caf;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-weight: bold;
+      color: white;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ANIMATION -->
+  <div class="pulse" style="left:10%; animation-delay:0s;"></div>
+  <div class="pulse" style="left:25%; animation-delay:1s;"></div>
+  <div class="pulse" style="left:40%; animation-delay:2s;"></div>
+  <div class="pulse" style="left:55%; animation-delay:3s;"></div>
+  <div class="pulse" style="left:70%; animation-delay:1.5s;"></div>
+  <div class="pulse" style="left:85%; animation-delay:2.5s;"></div>
+
+  <div class="container">
+    <h2>Book Appointment</h2>
+
+    <form action="/add_appointment" method="post">
+
+      <!-- PATIENT NAME -->
+      <input type="text" name="patient" placeholder="Patient Name" required>
+
+      <!-- AGE + GENDER -->
+      <div class="flex">
+        <input type="number" name="age" placeholder="Age" required>
+
+        <select name="gender" required>
+          <option value="">Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <!-- DOCTOR -->
+      {% if doctor %}
+      <div class="doctor-box">
+        Doctor: {{ doctor }}
+      </div>
+      <input type="hidden" name="doctor" value="{{ doctor }}">
+      {% else %}
+
+      <select name="doctor" required>
+        <option value="">Select Doctor</option>
+        <option>Dr. Vasanth</option>
+        <option>Dr. Deekshitha</option>
+        <option>Dr. Monisha</option>
+        <option>Dr. Nanda</option>
+        <option>Dr. Vincy</option>
+        <option>Dr. Likith</option>
+        <option>Dr. Yogesh</option>
+        <option>Dr. Deepika</option>
+        <option>Dr. Vignesh</option>
+        <option>Dr. Manoj Kumar</option>
+      </select>
+
+      {% endif %}
+
+      <!-- DATE + TIME -->
+      <input type="date" name="date" id="date" required>
+      <input type="time" name="time" required>
+
+      <button type="submit">Book Appointment</button>
+
+    </form>
+
+    <!-- VIEW BUTTON -->
+    {% if doctor %}
+    <button class="view" onclick="window.location.href='/appointments?doctor={{ doctor }}'">
+      View {{ doctor }} Appointments
+    </button>
+    {% else %}
+    <button class="view" onclick="window.location.href='/appointments'">
+      View All Appointments
+    </button>
+    {% endif %}
+
+    <!-- DASHBOARD -->
+    <button class="dashboard" onclick="window.location.href='/dashboard'">
+      Back to Dashboard
+    </button>
+
+  </div>
+
+  <script>
+    let today = new Date().toISOString().split("T")[0];
+    document.getElementById("date").setAttribute("min", today);
+  </script>
+
+</body>
+
+</html>

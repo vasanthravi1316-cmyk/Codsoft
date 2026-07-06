@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ambulance Payment</title>
+
+<style>
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(88deg,#ff00e1,#00ffd0);
+    margin:0;
+}
+
+.container{
+    background:rgb(149, 210, 214);
+    padding:35px;
+    width:420px;
+    margin:60px auto;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    text-align:center;
+}
+
+h2{
+    color:#ff5500;
+}
+
+/* INPUTS */
+input, select{
+    width:95%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+/* BUTTON */
+.btn{
+    padding:12px 18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin:8px;
+    font-size:14px;
+}
+
+/* PAY */
+.pay-btn{
+    background:#ffc107;
+}
+
+.paid{
+    background:#28a745;
+    color:white;
+}
+
+/* SAVE */
+.save-btn{
+    background:#28a745;
+    color:white;
+}
+
+.save-btn:disabled{
+    background:gray;
+    cursor:not-allowed;
+}
+
+/* PRINT */
+.print-btn{
+    background:#17a2b8;
+    color:white;
+}
+
+.print-btn:disabled{
+    background:gray;
+    cursor:not-allowed;
+}
+
+/* BACK */
+.back-btn{
+    background:#6c757d;
+    color:white;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🚑 Ambulance Payment</h2>
+
+<form id="paymentForm" action="/save_ambulance_payment" method="POST">
+
+<input type="hidden" name="number" value="{{ number }}">
+
+<input type="text" name="patient" placeholder="Patient Name" required>
+
+<input type="number" name="amount" placeholder="Amount (₹)" required>
+
+<select name="method" required>
+<option value="">Select Payment Method</option>
+<option value="Cash">Cash</option>
+<option value="UPI">UPI</option>
+<option value="Card">Card</option>
+</select>
+
+<!-- BUTTONS -->
+<div>
+
+<!-- PAY BUTTON -->
+<button type="button" id="payBtn" class="btn pay-btn" onclick="makePayment()">
+💳 Pay Now
+</button>
+
+<!-- PRINT -->
+<button type="button" id="printBtn" class="btn print-btn" onclick="window.print()">
+🧾 Save/Print
+</button>
+
+<!-- BACK -->
+<button type="button" class="btn back-btn" onclick="window.location.href='/ambulance'">
+⬅ Back
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+<script>
+function makePayment(){
+
+    let patient = document.querySelector("input[name='patient']").value;
+    let amount = document.querySelector("input[name='amount']").value;
+    let method = document.querySelector("select[name='method']").value;
+
+    if(patient === "" || amount === "" || method === ""){
+        alert("Please fill all details before payment!");
+        return;
+    }
+
+    // Change Pay button to Paid
+    let payBtn = document.getElementById("payBtn");
+    payBtn.innerHTML = "✔ Paid";
+    payBtn.classList.remove("pay-btn");
+    payBtn.classList.add("paid");
+    payBtn.disabled = true;
+
+    // Enable Save & Print
+    document.getElementById("saveBtn").disabled = false;
+    document.getElementById("printBtn").disabled = false;
+}
+</script>
+
+</body>
+</html>
