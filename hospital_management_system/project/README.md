@@ -19,7 +19,7 @@ A Python-based Hospital Management System designed to manage hospital records ef
 ```bash
 python main.py
 
-Future Improvements
+## Future Improvements
 Add login system
 Add database support
 Improve user interface
