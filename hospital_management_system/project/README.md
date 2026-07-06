@@ -17,10 +17,12 @@ A Python-based Hospital Management System designed to manage hospital records ef
 ## How to Run
 
 ```bash
-python main.py
+python app.py
+```
 
 ## Future Improvements
-Add login system
-Add database support
-Improve user interface
-Generate reports
+
+- Add login system
+- Add database support
+- Improve user interface
+- Generate reports
