@@ -1,6 +1,6 @@
-# CODSOFT Python Internship Projects
+# Python Projects
 
-This repository contains Python projects completed as part of my CodSoft internship.
+This repository contains Python projects created to demonstrate my programming skills and project development experience.
 
 ## Projects
 
